@@ -196,9 +196,9 @@ class AdaptiveLayoutTest {
         compose.onNodeWithTag("tablet-navigation").assertDoesNotExist()
         compose.onNodeWithTag("primary-pane").assertDoesNotExist()
         choose(6)
-        compose.onNodeWithTag("filter-ALL").assertDoesNotExist()
+        compose.onNodeWithTag("monitor-list").assertDoesNotExist()
         compose.onNodeWithTag("app-back").performClick()
-        compose.onNodeWithTag("filter-ALL").assertExists()
+        compose.onNodeWithTag("monitor-list").assertIsDisplayed()
     }
     @Test fun phoneLandscapeStaysCompactAndUnfoldedInnerWindowsExpand() {
         assertFalse(AdaptiveWindow(915.dp, 412.dp).tablet)
