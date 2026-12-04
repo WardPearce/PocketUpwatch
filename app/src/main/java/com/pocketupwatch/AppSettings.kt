@@ -12,7 +12,7 @@ import java.time.ZoneId
 /** Portable preferences never contain passwords, Android grants, widget IDs, or running state. */
 internal data class AppSettings(
     val theme: String = "System", val retentionDays: Int = 90,
-    val sort: String = "Newest", val chartHours: Int = 24, val compact: Boolean = false,
+    val sort: String = DEFAULT_SORT, val chartHours: Int = 24, val compact: Boolean = false,
     val absoluteTimes: Boolean = false, val intervalSeconds: Int = 300, val timeoutSeconds: Int = 20,
     val requireInternet: Boolean = true, val failures: Int = 1, val recoveries: Int = 1,
     val backupReminderDays: Int = 0, val quietHours: Boolean = false,
@@ -31,10 +31,12 @@ internal data class AppSettings(
     }
     fun json(): JsonObject = Gson().toJsonTree(this).asJsonObject
     companion object {
+        private const val DEFAULT_SORT = "Status"
+
         fun prefs(context: Context): SharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         fun read(p: SharedPreferences): AppSettings = AppSettings(
             theme = p.getString("theme", "System") ?: "System", retentionDays = p.getInt("retention_days", 90),
-            sort = p.getString("default_sort", "Newest") ?: "Newest", chartHours = p.getInt("chart_hours", 24),
+            sort = p.getString("default_sort", null) ?: DEFAULT_SORT, chartHours = p.getInt("chart_hours", 24),
             compact = p.getBoolean("compact", false), absoluteTimes = p.getBoolean("absolute_times", false),
             intervalSeconds = p.getInt("default_interval", 300), timeoutSeconds = p.getInt("default_timeout", 20),
             requireInternet = p.getBoolean("default_internet", true), failures = p.getInt("default_failures", 1), recoveries = p.getInt("default_recoveries", 1),

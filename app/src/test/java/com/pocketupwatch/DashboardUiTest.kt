@@ -70,8 +70,17 @@ class DashboardUiTest {
                 }
             }
         }
-        compose.onNodeWithContentDescription("Sort monitors").performClick()
-        compose.onNodeWithText("Status", substring = false).performClick()
+    }
+
+    @Test fun dashboardStartsInStatusOrderAndCanSwitchToNewest() {
+        dashboard()
+        val sort = compose.onNodeWithContentDescription("Sort monitors")
+        sort.assert(hasText("Status"))
+        compose.onNodeWithTag("monitor-1").assertIsDisplayed()
+        sort.performClick()
+        compose.onNodeWithText("Newest").performClick()
+        sort.assert(hasText("Newest"))
+        compose.onNodeWithTag("monitor-5").assertIsDisplayed()
     }
 
     @Test fun dashboardFiltersComposeAndCanBeCleared() {
