@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.15
+
+- Show confirmed DOWN monitors first by default. Use Sort monitors on the dashboard to change the current order, or set a different default in Settings → Appearance and dashboard. Existing saved preferences still apply.
+
 ## 0.1.14
 
 - Toggle maintenance by tapping a duration; tap the selected duration again to turn it off. The selected window remains highlighted as time passes.
