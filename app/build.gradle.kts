@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.wardpearce.pocketupwatch"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20
-        versionName = "0.1.14"
+        versionCode = 21
+        versionName = "0.1.15"
     }
     signingConfigs {
         create("release") {
